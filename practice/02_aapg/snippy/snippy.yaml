@@ -1,0 +1,69 @@
+sections:
+  - name: text
+    VMA: 0x80001000
+    LMA: 0x80001000
+    SIZE: 0x00080000
+    ACCESS: rx
+
+  - name: data
+    VMA: 0x80091000
+    LMA: 0x80091000
+    SIZE: 0x00006000
+    ACCESS: rw
+
+  - name: stack
+    VMA: 0x80081000
+    LMA: 0x80081000
+    SIZE: 0x00006000
+    ACCESS: rw
+
+options:
+  mtriple: riscv32
+  march: rv32im
+  model-plugin: None
+
+  entry-point: SnippyFunction
+  last-instr: RET
+
+  honor-target-abi: true
+
+histogram:
+  # RV32I ALU
+  - [ADD,   7.0]
+  - [SUB,   7.0]
+  - [XOR,   4.0]
+  - [OR,    4.0]
+  - [AND,   4.0]
+  - [SLL,   2.0]
+  - [SRL,   2.0]
+  - [SRA,   2.0]
+  - [SLT,   2.0]
+  - [SLTU,  2.0]
+
+  # RV32I immediate
+  - [ADDI,  8.0]
+  - [XORI,  3.0]
+  - [ORI,   3.0]
+  - [ANDI,  3.0]
+  - [SLLI,  2.0]
+  - [SRLI,  2.0]
+  - [SRAI,  2.0]
+  - [SLTI,  2.0]
+  - [SLTIU, 2.0]
+
+  # Constants
+  - [LUI,   2.0]
+  - [AUIPC, 2.0]
+
+  # Memory
+  - [LW,    6.0]
+  - [SW,    6.0]
+
+  # Branches
+  - [BEQ,   1.0]
+  - [BNE,   1.0]
+  - [BLT,   1.0]
+  - [BGE,   1.0]
+  - [BLTU,  1.0]
+  - [BGEU,  1.0]
+
